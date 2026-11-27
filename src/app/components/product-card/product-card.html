@@ -1,0 +1,26 @@
+<div class="card">
+  <div class="card__image-wrapper">
+    @if (product.discountPercent) {
+      <span class="card__badge">{{ product.discountPercent }}% OFF</span>
+    }
+    <img [src]="product.imageUrl" [alt]="product.title" class="card__image" />
+  </div>
+
+  <div class="card__body">
+    <h3 class="card__title">{{ product.title }}</h3>
+
+    <div class="card__rating">
+      <span class="card__stars">★★★★★</span>
+      <span class="card__reviews">({{ product.reviewsCount }})</span>
+    </div>
+
+    <div class="card__prices">
+      <span class="card__price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+      @if (product.oldPrice) {
+        <span class="card__old-price">{{ product.oldPrice | currency:'USD':'symbol':'1.2-2' }}</span>
+      }
+    </div>
+
+    <button class="card__btn">Add to Cart</button>
+  </div>
+</div>

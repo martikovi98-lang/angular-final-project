@@ -1,0 +1,12 @@
+<section class="products-page">
+  <div class="products-page__header">
+    <h1 class="products-page__title">All Products</h1>
+    <p class="products-page__subtitle">Showing 1-24 of 1,247 results</p>
+  </div>
+
+  <div class="products-grid">
+    @for (item of products; track item.id) {
+      <app-product-card [product]="item"></app-product-card>
+    }
+  </div>
+</section>
