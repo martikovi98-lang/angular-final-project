@@ -15,10 +15,10 @@
 
   <div class="header__right">
     <input type="text" class="search" placeholder="Search products..." />
-    <button class="cart-btn">
+    <a routerLink="/cart" class="cart-btn">
       <img src="icons/cart.svg" alt="Cart" class="cart-icon" />
-      <span class="cart-badge">0</span>
-    </button>
+      <span class="cart-badge">{{ cartService.totalCount() }}</span>
+    </a>
 
     <div class="avatar">M</div>
   </div>

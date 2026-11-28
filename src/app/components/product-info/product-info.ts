@@ -1,5 +1,6 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Product } from '../../shared/models/product';
+import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-product-info',
@@ -10,4 +11,9 @@ import { Product } from '../../shared/models/product';
 })
 export class ProductInfo {
   product = input.required<Product>();
+  private cartService = inject(CartService);
+
+  addToCart(): void {
+    this.cartService.addToCart(this.product());
+  }
 }

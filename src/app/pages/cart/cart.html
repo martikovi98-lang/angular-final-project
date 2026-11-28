@@ -1,0 +1,156 @@
+<section class="cart-page">
+  <div class="cart-container">
+    <div class="cart-header">
+      <h1 class="cart-header__title">Shopping Cart</h1>
+      <p class="cart-header__subtitle">Review your items and proceed to checkout</p>
+    </div>
+
+    @if (cartService.items().length === 0) {
+      <div class="cart-empty">
+        <div class="cart-empty__icon">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any items to your cart yet.</p>
+        <a routerLink="/" class="cart-empty__btn">Continue Shopping</a>
+      </div>
+    } @else {
+      <div class="cart-layout">
+        <div class="cart-left">
+          <div class="cart-card">
+            <div class="cart-card__top">
+              <h2 class="cart-card__heading">Cart Items ({{ cartService.totalCount() }})</h2>
+              <button type="button" class="clear-btn" (click)="cartService.clearCart()">
+                Clear All
+              </button>
+            </div>
+
+            <div class="cart-list">
+              @for (item of cartService.items(); track item.product.id) {
+                <div class="cart-item">
+                  <div class="cart-item__img-box">
+                    <img [src]="item.product.imageUrl" [alt]="item.product.title" />
+                  </div>
+
+                  <div class="cart-item__details">
+                    <h3 class="cart-item__title">{{ item.product.title }}</h3>
+                    <p class="cart-item__variant">{{ item.variant }}</p>
+
+                    <div class="cart-item__price-row">
+                      <span class="cart-item__price">${{ item.product.price.toFixed(2) }}</span>
+                      @if (item.product.oldPrice) {
+                        <span class="cart-item__old-price">${{ item.product.oldPrice.toFixed(2) }}</span>
+                      }
+                      @if (item.product.discountPercent) {
+                        <span class="cart-item__badge">{{ item.product.discountPercent }}% OFF</span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="cart-item__controls">
+                    <div class="qty-box">
+                      <button
+                        type="button"
+                        class="qty-box__btn"
+                        (click)="cartService.updateQuantity(item.product.id, -1)"
+                      >
+                        −
+                      </button>
+                      <span class="qty-box__value">{{ item.quantity }}</span>
+                      <button
+                        type="button"
+                        class="qty-box__btn"
+                        (click)="cartService.updateQuantity(item.product.id, 1)"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="remove-btn"
+                      title="Remove item"
+                      (click)="cartService.removeItem(item.product.id)"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <a routerLink="/" class="continue-link">
+            <span>←</span> Continue Shopping
+          </a>
+        </div>
+
+        <aside class="summary-card">
+          <h2 class="summary-card__title">Order Summary</h2>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Subtotal ({{ cartService.totalCount() }} items)</span>
+              <span class="summary-row__val">${{ cartService.subtotal().toFixed(2) }}</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span class="summary-row__free">Free</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Tax</span>
+              <span class="summary-row__val">${{ cartService.tax().toFixed(2) }}</span>
+            </div>
+
+            @if (cartService.discount() > 0) {
+              <div class="summary-row summary-row--discount">
+                <span>Discount</span>
+                <span>-${{ cartService.discount().toFixed(2) }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="summary-total">
+            <div class="summary-total__top">
+              <span>Total</span>
+              <span class="summary-total__amount">${{ cartService.total().toFixed(2) }}</span>
+            </div>
+            @if (cartService.discount() > 0) {
+              <p class="summary-total__saved">You saved ${{ cartService.discount().toFixed(2) }}!</p>
+            }
+          </div>
+
+          <button type="button" class="checkout-btn" (click)="checkout()">
+            Proceed to Checkout
+          </button>
+
+          <div class="info-banner info-banner--green">
+            <div class="info-banner__head">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+              <span>Free Shipping</span>
+            </div>
+            <p>Your order qualifies for free standard shipping (5-7 business days)</p>
+          </div>
+
+          <div class="info-banner info-banner--blue">
+            <div class="info-banner__head">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Secure Checkout</span>
+            </div>
+            <p>Your payment information is protected with 256-bit SSL encryption</p>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</section>
