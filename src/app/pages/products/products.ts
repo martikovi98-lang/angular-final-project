@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Product } from '../../models/product';
+import { Product } from '../../shared/models/product';
 import { ProductCard } from '../../components/product-card/product-card';
 import { ProductService } from '../../services/product';
 

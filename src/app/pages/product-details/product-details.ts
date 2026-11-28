@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Product } from '../../models/product';
+import { Product } from '../../shared/models/product';
 import { ProductService } from '../../services/product';
 import { ProductInfo } from '../../components/product-info/product-info';
 import { ProductFeatures } from '../../components/product-features/product-features';

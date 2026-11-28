@@ -1,31 +1,31 @@
 <div class="info">
-  <h1 class="info__title">{{ product.title }}</h1>
+  <h1 class="info__title">{{ product().title }}</h1>
 
-  @if (product.model || product.sku) {
+  @if (product().model || product().sku) {
     <p class="info__meta">
-      Model: {{ product.model }} | SKU: {{ product.sku }}
+      Model: {{ product().model }} | SKU: {{ product().sku }}
     </p>
   }
 
   <div class="info__rating-row">
     <div class="info__stars">
       @for (star of [1, 2, 3, 4, 5]; track star) {
-        <span [class.filled]="star <= product.rating">★</span>
+        <span [class.filled]="star <= product().rating">★</span>
       }
     </div>
-    <span class="info__reviews">({{ product.reviewsCount }} reviews)</span>
-    @if (product.inStock) {
+    <span class="info__reviews">({{ product().reviewsCount }} reviews)</span>
+    @if (product().inStock) {
       <span class="info__stock">In Stock</span>
     }
   </div>
 
   <div class="info__price-row">
-    <span class="info__price">${{ product.price }}</span>
-    @if (product.oldPrice) {
-      <span class="info__old-price">${{ product.oldPrice }}</span>
+    <span class="info__price">${{ product().price }}</span>
+    @if (product().oldPrice) {
+      <span class="info__old-price">${{ product().oldPrice }}</span>
     }
-    @if (product.discountPercent) {
-      <span class="info__save-badge">Save {{ product.discountPercent }}%</span>
+    @if (product().discountPercent) {
+      <span class="info__save-badge">Save {{ product().discountPercent }}%</span>
     }
   </div>
 

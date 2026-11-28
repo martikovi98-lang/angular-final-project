@@ -1,6 +1,6 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { Product } from '../../models/product';
+import { Product } from '../../shared/models/product';
 
 @Component({
   selector: 'app-product-card',
@@ -10,12 +10,12 @@ import { Product } from '../../models/product';
   styleUrl: './product-card.scss',
 })
 export class ProductCard {
-  @Input({ required: true }) product!: Product;
+  product = input.required<Product>();
   private router = inject(Router);
 
   openDetails(): void {
-    if (this.product.id === 1) {
-      this.router.navigate(['/products', this.product.id]);
+    if (this.product().id === 1) {
+      this.router.navigate(['/products', this.product().id]);
     }
   }
 }

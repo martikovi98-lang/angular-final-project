@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-product-features',
@@ -8,5 +8,5 @@ import { Component, Input } from '@angular/core';
   styleUrl: './product-features.scss',
 })
 export class ProductFeatures {
-  @Input() features: string[] = [];
+  features = input<string[]>([]);
 }

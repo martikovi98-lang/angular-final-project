@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { Product } from '../../models/product';
+import { Component, input } from '@angular/core';
+import { Product } from '../../shared/models/product';
 
 @Component({
   selector: 'app-product-info',
@@ -9,5 +9,5 @@ import { Product } from '../../models/product';
   styleUrl: './product-info.scss',
 })
 export class ProductInfo {
-  @Input({ required: true }) product!: Product;
+  product = input.required<Product>();
 }
