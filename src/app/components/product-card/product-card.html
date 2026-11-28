@@ -1,4 +1,4 @@
-<div class="card">
+<article class="card" [class.card--clickable]="product.id === 1" (click)="openDetails()">
   <div class="card__image-wrapper">
     @if (product.discountPercent) {
       <span class="card__badge">{{ product.discountPercent }}% OFF</span>
@@ -10,17 +10,23 @@
     <h3 class="card__title">{{ product.title }}</h3>
 
     <div class="card__rating">
-      <span class="card__stars">★★★★★</span>
+      <div class="card__stars">
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+          <span [class.filled]="star <= product.rating">★</span>
+        }
+      </div>
       <span class="card__reviews">({{ product.reviewsCount }})</span>
     </div>
 
     <div class="card__prices">
-      <span class="card__price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+      <span class="card__price">${{ product.price }}</span>
       @if (product.oldPrice) {
-        <span class="card__old-price">{{ product.oldPrice | currency:'USD':'symbol':'1.2-2' }}</span>
+        <span class="card__old-price">${{ product.oldPrice }}</span>
       }
     </div>
 
-    <button class="card__btn">Add to Cart</button>
+    <button type="button" class="card__btn" (click)="$event.stopPropagation()">
+      Add to Cart
+    </button>
   </div>
-</div>
+</article>

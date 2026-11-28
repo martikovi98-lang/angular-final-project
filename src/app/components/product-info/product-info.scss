@@ -1,0 +1,116 @@
+.info {
+  &__title {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.25;
+  }
+
+  &__meta {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  &__rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  &__stars {
+    display: flex;
+    gap: 2px;
+    color: #d1d5db;
+    font-size: 16px;
+
+    .filled {
+      color: #facc15;
+    }
+  }
+
+  &__reviews {
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  &__stock {
+    font-size: 13px;
+    font-weight: 600;
+    color: #16a34a;
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  &__price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  &__old-price {
+    font-size: 18px;
+    color: #9ca3af;
+    text-decoration: line-through;
+  }
+
+  &__save-badge {
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  &__shipping {
+    margin: 0 0 24px 0;
+    font-size: 13px;
+    color: #16a34a;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+  }
+
+  &__btn {
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.92;
+    }
+
+    &--primary {
+      flex: 1;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    &--dark {
+      padding: 0 24px;
+      background: #111827;
+      color: #ffffff;
+    }
+  }
+}

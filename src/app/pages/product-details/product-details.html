@@ -1,0 +1,38 @@
+@if (product) {
+  <section class="details">
+    <div class="details__container">
+      <div class="details__top">
+        <div class="details__gallery">
+          <div class="details__main-img-box">
+            @if (product.discountPercent) {
+              <span class="details__badge">{{ product.discountPercent }}% OFF</span>
+            }
+            <img [src]="selectedImage" [alt]="product.title" class="details__main-img" />
+          </div>
+
+          @if (product.galleryImages?.length) {
+            <div class="details__thumbs">
+              @for (img of product.galleryImages; track $index) {
+               <button
+                  type="button"
+                  class="details__thumb-btn"
+                  [class.active]="selectedImage === img || (selectedImage === (product.detailsMainImage || product.imageUrl) && $index === 0)"
+                  (click)="selectImage(img)"
+                >
+                  <img [src]="img" [alt]="product.title" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="details__right">
+          <app-product-info [product]="product"></app-product-info>
+          <app-product-features [features]="product.keyFeatures || []"></app-product-features>
+        </div>
+      </div>
+
+      <app-product-description [paragraphs]="product.description || []"></app-product-description>
+    </div>
+  </section>
+}

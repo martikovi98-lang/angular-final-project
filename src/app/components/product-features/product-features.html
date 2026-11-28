@@ -1,0 +1,13 @@
+@if (features.length) {
+  <div class="features">
+    <h3 class="features__title">Key Features</h3>
+    <ul class="features__list">
+      @for (feature of features; track feature) {
+        <li>
+          <span class="features__check">✓</span>
+          <span>{{ feature }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+}

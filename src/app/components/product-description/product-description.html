@@ -1,0 +1,13 @@
+@if (paragraphs.length) {
+  <div class="desc-card">
+    <div class="desc-card__tabs">
+      <span class="desc-card__tab active">Description</span>
+    </div>
+    <div class="desc-card__body">
+      <h2 class="desc-card__title">Product Description</h2>
+      @for (paragraph of paragraphs; track paragraph) {
+        <p class="desc-card__text">{{ paragraph }}</p>
+      }
+    </div>
+  </div>
+}

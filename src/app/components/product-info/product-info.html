@@ -1,0 +1,47 @@
+<div class="info">
+  <h1 class="info__title">{{ product.title }}</h1>
+
+  @if (product.model || product.sku) {
+    <p class="info__meta">
+      Model: {{ product.model }} | SKU: {{ product.sku }}
+    </p>
+  }
+
+  <div class="info__rating-row">
+    <div class="info__stars">
+      @for (star of [1, 2, 3, 4, 5]; track star) {
+        <span [class.filled]="star <= product.rating">★</span>
+      }
+    </div>
+    <span class="info__reviews">({{ product.reviewsCount }} reviews)</span>
+    @if (product.inStock) {
+      <span class="info__stock">In Stock</span>
+    }
+  </div>
+
+  <div class="info__price-row">
+    <span class="info__price">${{ product.price }}</span>
+    @if (product.oldPrice) {
+      <span class="info__old-price">${{ product.oldPrice }}</span>
+    }
+    @if (product.discountPercent) {
+      <span class="info__save-badge">Save {{ product.discountPercent }}%</span>
+    }
+  </div>
+
+  <p class="info__shipping">Free shipping on orders over $50</p>
+
+  <div class="info__actions">
+    <button type="button" class="info__btn info__btn--primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      Add to Cart
+    </button>
+    <button type="button" class="info__btn info__btn--dark">
+      Buy Now
+    </button>
+  </div>
+</div>
